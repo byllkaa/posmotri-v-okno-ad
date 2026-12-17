@@ -11,15 +11,21 @@
     <link rel="stylesheet" href="./styles/error.css" />
   </head>
   <body class="page">
+    <!-- Вся страница поделена на две колонки: слева видео и форма, справа заголовок и список карточек -->
     <main class="content">
       <section class="result">
+        <!-- Контейнер нужен для позиционирования: в него же JS вставляет прелоадер и сообщение об ошибке -->
         <div class="result__video-container">
+          <!-- Пустые src и poster заполнит скрипт, когда получит данные от API -->
           <video src="" controls class="result__video" poster=""></video>
         </div>
+        <!-- Форма поиска: город текстом + время суток чекбоксами. Отправку обрабатывает script.js -->
         <form class="search-form">
+          <!-- fieldset группирует поля одной темы, а h2 внутри подписывает группу -->
           <fieldset class="search-form__fieldset">
             <h2 class="search-form__fieldset-title">Город</h2>
             <label class="search-form__label">
+              <!-- visually-hidden прячет подпись визуально, но оставляет её скринридеру -->
               <span class="search-form__label-text visually-hidden">Город</span>
               <input
                 type="text"
@@ -33,6 +39,7 @@
             <h2 class="search-form__fieldset-title">Время суток</h2>
             <div class="search-form__checkbox-list">
               <label class="search-form__label">
+                <!-- Сам чекбокс скрыт, а его состояние рисует соседний span через :checked + span -->
                 <input
                   type="checkbox"
                   name="time"
@@ -82,6 +89,7 @@
     </main>
 
     <!-- ТЕМПЛЕЙТЫ -->
+    <!-- template хранит разметку «про запас»: она не видна на странице, пока JS не склонирует её -->
 
     <template class="preloader-template">
       <div class="preloader">
@@ -94,6 +102,7 @@
       </div>
     </template>
 
+    <!-- Шаблон одной карточки: пустые заголовок, описание и картинку заполнит appendCards() -->
     <template class="cards-list-item-template">
       <li class="content__list-item">
         <a href="#0" class="content__card-link">
@@ -116,6 +125,7 @@
         <h2 class="error__title">Из этого города нет видео :(</h2>
       </div>
     </template>
+    <!-- Скрипт в конце body: к этому моменту все элементы страницы уже есть в DOM -->
     <script src="./scripts/script.js"></script>
   </body>
 </html>
